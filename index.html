@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real Estate Agency</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        :root {
+            --gold: #c9a96e;
+            --dark: #0f0e0d;
+            --charcoal: #1c1b19;
+            --light: #f5f0e8;
+            --muted: #8a8070;
+            --card-bg: #1a1917;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+        }
+
+        /* ───────── NAVBAR ───────── */
+        .site-navbar {
+            height: 50px;
+            width: 100%;
+            background: var(--charcoal);
+            border-bottom: 1px solid rgba(201, 169, 110, .25);
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            gap: 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .navbar-brand-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: .08em;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: .82rem;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            opacity: .8;
+            transition: opacity .2s, color .2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        .navbar-search {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            gap: .4rem;
+        }
+
+        .navbar-search input {
+            background: rgba(255, 255, 255, .07);
+            border: 1px solid rgba(201, 169, 110, .3);
+            color: var(--light);
+            border-radius: 4px;
+            font-size: .8rem;
+            padding: .25rem .7rem;
+            height: 30px;
+            outline: none;
+            width: 180px;
+            transition: border-color .2s;
+        }
+
+        .navbar-search input::placeholder {
+            color: var(--muted);
+        }
+
+        .navbar-search input:focus {
+            border-color: var(--gold);
+        }
+
+        .navbar-search button {
+            background: var(--gold);
+            border: none;
+            color: var(--dark);
+            border-radius: 4px;
+            height: 30px;
+            padding: 0 .8rem;
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: .05em;
+            cursor: pointer;
+            transition: opacity .2s;
+        }
+
+        .navbar-search button:hover {
+            opacity: .85;
+        }
+
+        /* ───────── MAIN LAYOUT ───────── */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        /* LEFT COL */
+        .side-left {
+            padding: 1rem 1.2rem;
+        }
+
+        .side-left h5 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold);
+            font-size: 1rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            margin-bottom: .8rem;
+        }
+
+        .filter-label {
+            font-size: .75rem;
+            color: var(--muted);
+            display: block;
+            margin-bottom: .25rem;
+            letter-spacing: .05em;
+        }
+
+        .filter-select,
+        .filter-range {
+            width: 100%;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(201, 169, 110, .2);
+            color: var(--light);
+            border-radius: 4px;
+            padding: .3rem .5rem;
+            font-size: .8rem;
+            margin-bottom: .9rem;
+            outline: none;
+        }
+
+        .filter-select option {
+            background: var(--charcoal);
+        }
+
+        .filter-btn {
+            width: 100%;
+            background: var(--gold);
+            color: var(--dark);
+            border: none;
+            border-radius: 4px;
+            padding: .45rem;
+            font-size: .82rem;
+            font-weight: 600;
+            letter-spacing: .05em;
+            cursor: pointer;
+            transition: opacity .2s;
+        }
+
+        .filter-btn:hover {
+            opacity: .85;
+        }
+
+        /* MIDDLE COL */
+        /* ── Carousel ── */
+        #mainCarousel {
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        #mainCarousel .carousel-inner,
+        #mainCarousel .carousel-item {
+            height: 300px;
+        }
+
+        #mainCarousel .carousel-item img {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+            filter: brightness(.85);
+        }
+
+        #mainCarousel .carousel-caption {
+            background: linear-gradient(transparent, rgba(0, 0, 0, .7));
+            padding: 1rem;
+            border-radius: 0 0 8px 8px;
+        }
+
+        #mainCarousel .carousel-caption h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: .06em;
+        }
+
+        #mainCarousel .carousel-caption p {
+            font-size: .75rem;
+            color: rgba(245, 240, 232, .8);
+            margin: 0;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            filter: invert(1) brightness(.6) sepia(1) saturate(5) hue-rotate(5deg);
+        }
+
+        /* ── Cards Row ── */
+        .cards-section {
+            margin-top: 1.5rem;
+        }
+
+        .cards-section h6 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold);
+            font-size: .9rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            margin-bottom: .8rem;
+        }
+
+        .cards-scroll-wrapper {
+            display: flex;
+            gap: .8rem;
+            overflow-x: auto;
+            padding-bottom: .5rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold) transparent;
+        }
+
+        .cards-scroll-wrapper::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .cards-scroll-wrapper::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .prop-card {
+            min-width: 170px;
+            max-width: 170px;
+            background: var(--card-bg);
+            border: 1px solid rgba(201, 169, 110, .18);
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: transform .25s, border-color .25s;
+        }
+
+        .prop-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+
+        .prop-card img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            filter: brightness(.88);
+        }
+
+        .prop-card-body {
+            padding: .6rem .7rem;
+        }
+
+        .prop-card-body .prop-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: .88rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: .2rem;
+            line-height: 1.2;
+        }
+
+        .prop-card-body .prop-desc {
+            font-size: .72rem;
+            color: var(--muted);
+            margin-bottom: .5rem;
+            line-height: 1.4;
+        }
+
+        .details-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .05em;
+            border-radius: 4px;
+            padding: .25rem;
+            cursor: pointer;
+            transition: background .2s, color .2s;
+            text-decoration: none;
+        }
+
+        .details-btn:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        /* RIGHT COL */
+        .side-right {
+            padding: 1rem 1.2rem;
+        }
+
+        .side-right h5 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold);
+            font-size: 1rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            margin-bottom: .8rem;
+        }
+
+        .listing-item {
+            display: flex;
+            gap: .6rem;
+            align-items: flex-start;
+            padding: .6rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+        }
+
+        .listing-item img {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .listing-meta .l-title {
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--light);
+            line-height: 1.3;
+        }
+
+        .listing-meta .l-price {
+            font-size: .75rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* ───────── FOOTER ───────── */
+        .site-footer {
+            height: 300px;
+            width: 100%;
+            background: var(--charcoal);
+            border-top: 1px solid rgba(201, 169, 110, .2);
+            display: flex;
+            align-items: center;
+            padding: 2rem 4rem;
+            gap: 4rem;
+        }
+
+        .footer-brand {
+            flex: 1;
+            max-width: 340px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: .06em;
+            margin-bottom: .6rem;
+        }
+
+        .footer-brand p {
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .footer-divider {
+            width: 1px;
+            height: 180px;
+            background: rgba(201, 169, 110, .2);
+        }
+
+        .footer-contact {
+            flex: 1;
+        }
+
+        .footer-contact h4 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold);
+            font-size: 1.1rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact p {
+            font-size: .8rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(201, 169, 110, .3);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: background .2s, border-color .2s;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: .72rem;
+            color: var(--muted);
+            padding: .6rem 0;
+            border-top: 1px solid rgba(255, 255, 255, .05);
+            letter-spacing: .05em;
+        }
+
+        @media (max-width: 768px) {
+            .site-footer {
+                flex-direction: column;
+                height: auto;
+                gap: 1.5rem;
+                padding: 2rem 1.5rem;
+            }
+
+            .footer-divider {
+                width: 80%;
+                height: 1px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══════════════════ NAVBAR ══════════════════ -->
+    <nav class="site-navbar">
+        <a class="navbar-brand-text" href="#">Real Estate Hub</a>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+        <div class="navbar-search">
+            <input type="text" placeholder="Search properties…" />
+            <button><i class="bi bi-search me-1"></i>Search</button>
+        </div>
+    </nav>
+
+    <!-- ══════════════════ MAIN ══════════════════ -->
+    <div class="container-fluid main-content">
+        <div class="row">
+
+            <!-- ── LEFT col-3 ── -->
+            <div class="col-12 col-lg-3 side-left">
+                <h5>Filter</h5>
+
+                <label class="filter-label">Property Type</label>
+                <select class="filter-select">
+                    <option>All Types</option>
+                    <option>Apartment</option>
+                    <option>Villa</option>
+                    <option>Penthouse</option>
+                    <option>Studio</option>
+                </select>
+
+                <label class="filter-label">Location</label>
+                <select class="filter-select">
+                    <option>All Cities</option>
+                    <option> Dhaka</option>
+                    <option>Rajshahi</option>
+                    <option>Chattogram </option>
+                    <option>Sylhet</option>
+                    <option>Gazipur</option>
+                </select>
+
+
+                <label class="filter-label">Bedrooms</label>
+                <select class="filter-select">
+                    <option>Any</option>
+                    <option>1+</option>
+                    <option>2+</option>
+                    <option>3+</option>
+                    <option>4+</option>
+                </select>
+
+                <button class="filter-btn">Apply Filters</button>
+
+                <!-- Stats -->
+                <div class="mt-4" style="border:1px solid rgba(201,169,110,.15); border-radius:6px; padding:.8rem;">
+                    <p
+                        style="font-size:.7rem;color:var(--muted);margin-bottom:.4rem;letter-spacing:.05em;text-transform:uppercase;">
+                        Agency Stats</p>
+                    <p style="font-size:.82rem;color:var(--light);margin-bottom:.2rem;">🏠 &nbsp;120+ Listings</p>
+                    <p style="font-size:.82rem;color:var(--light);margin-bottom:.2rem;">✅ &nbsp;80+ Sold</p>
+                    <p style="font-size:.82rem;color:var(--light);">🌍 &nbsp;4 Cities</p>
+                </div>
+            </div>
+
+            <!-- ── MIDDLE col-6 ── -->
+            <div class="col-12 col-lg-6">
+
+                <!-- Carousel -->
+                <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0"
+                            class="active"></button>
+                        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+                        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="3"></button>
+                        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="4"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80"
+                                alt="Luxury Villa" />
+                            <div class="carousel-caption">
+                                <h5>Hillside Luxury Villa</h5>
+                                <p>5 beds · 4 baths · Sylhet — $4,200,000</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900&q=80"
+                                alt="Modern Penthouse" />
+                            <div class="carousel-caption">
+                                <h5>Sky-High Penthouse</h5>
+                                <p>3 beds · 3 baths · Dhaka — $6,800,000</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=900&q=80"
+                                alt="Suburban Home" />
+                            <div class="carousel-caption">
+                                <h5>Classic Suburban Estate</h5>
+                                <p>4 beds · 3 baths · Rajshahi — $1,100,000</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900&q=80"
+                                alt="Oceanfront" />
+                            <div class="carousel-caption">
+                                <h5>Oceanfront Retreat</h5>
+                                <p>6 beds · 5 baths · Chattogram — $8,500,000</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=900&q=80"
+                                alt="Modern Apartment" />
+                            <div class="carousel-caption">
+                                <h5>Downtown Modern Flat</h5>
+                                <p>2 beds · 2 baths · Gazipur — $680,000</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel"
+                        data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel"
+                        data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+
+                <!-- 6 Scrollable Property Cards -->
+                <div class="cards-section">
+                    <h6>Featured Properties</h6>
+                    <div class="cards-scroll-wrapper">
+
+                        <!-- Card 1 -->
+                        <div class="prop-card">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80"
+                                alt="Property" />
+                            <div class="prop-card-body">
+                                <p class="prop-title">Sunset Terrace</p>
+                                <p class="prop-desc">3-bed luxury flat with panoramic city views. Top-floor, fully
+                                    furnished.</p>
+                                <a href="#" class="details-btn">Details</a>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="prop-card">
+                            <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=400&q=80"
+                                alt="Property" />
+                            <div class="prop-card-body">
+                                <p class="prop-title">Maple Grove Villa</p>
+                                <p class="prop-desc">Spacious 5-bed villa with private pool and landscaped garden.</p>
+                                <a href="#" class="details-btn">Details</a>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="prop-card">
+                            <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=400&q=80"
+                                alt="Property" />
+                            <div class="prop-card-body">
+                                <p class="prop-title">Zenith Penthouse</p>
+                                <p class="prop-desc">Ultra-modern 4-bed penthouse with rooftop terrace and concierge.
+                                </p>
+                                <a href="#" class="details-btn">Details</a>
+                            </div>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="prop-card">
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80"
+                                alt="Property" />
+                            <div class="prop-card-body">
+                                <p class="prop-title">Harbor Loft</p>
+                                <p class="prop-desc">Industrial-chic 2-bed loft overlooking the marina. Open plan
+                                    living.</p>
+                                <a href="#" class="details-btn">Details</a>
+                            </div>
+                        </div>
+
+                        <!-- Card 5 -->
+                        <div class="prop-card">
+                            <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=400&q=80"
+                                alt="Property" />
+                            <div class="prop-card-body">
+                                <p class="prop-title">Birchwood Cottage</p>
+                                <p class="prop-desc">Charming 2-bed cottage nestled in greenery. Perfect for a quiet
+                                    retreat.</p>
+                                <a href="#" class="details-btn">Details</a>
+                            </div>
+                        </div>
+
+                        <!-- Card 6 -->
+                        <div class="prop-card">
+                            <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?w=400&q=80"
+                                alt="Property" />
+                            <div class="prop-card-body">
+                                <p class="prop-title">Cityline Studio</p>
+                                <p class="prop-desc">Stylish studio apartment in the heart of downtown. Modern finishes.
+                                </p>
+                                <a href="#" class="details-btn">Details</a>
+                            </div>
+                        </div>
+
+                    </div><!-- /cards-scroll-wrapper -->
+                </div><!-- /cards-section -->
+            </div><!-- /col-6 -->
+
+            <!-- ── RIGHT col-3 ── -->
+            <div class="col-12 col-lg-3 side-right">
+                <h5>Latest Listings</h5>
+
+                <div class="listing-item">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=120&q=80" alt="" />
+                    <div class="listing-meta">
+                        <p class="l-title">Hillside Luxury Villa</p>
+                        <p class="l-price">$4,200,000</p>
+                    </div>
+                </div>
+
+                <div class="listing-item">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=120&q=80" alt="" />
+                    <div class="listing-meta">
+                        <p class="l-title">Sky-High Penthouse</p>
+                        <p class="l-price">$6,800,000</p>
+                    </div>
+                </div>
+
+                <div class="listing-item">
+                    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=120&q=80" alt="" />
+                    <div class="listing-meta">
+                        <p class="l-title">Classic Suburban Estate</p>
+                        <p class="l-price">$1,100,000</p>
+                    </div>
+                </div>
+
+                <div class="listing-item">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=120&q=80" alt="" />
+                    <div class="listing-meta">
+                        <p class="l-title">Oceanfront Retreat</p>
+                        <p class="l-price">$8,500,000</p>
+                    </div>
+                </div>
+
+                <div class="listing-item">
+                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=120&q=80" alt="" />
+                    <div class="listing-meta">
+                        <p class="l-title">Downtown Modern Flat</p>
+                        <p class="l-price">$680,000</p>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="mt-3 p-3"
+                    style="background:rgba(201,169,110,.08);border:1px solid rgba(201,169,110,.2);border-radius:6px;text-align:center;">
+                    <p style="font-size:.78rem;color:var(--muted);margin-bottom:.5rem;">Need personalised advice?</p>
+                    <a href="#"
+                        style="display:inline-block;background:var(--gold);color:var(--dark);font-size:.78rem;font-weight:600;padding:.35rem .9rem;border-radius:4px;text-decoration:none;letter-spacing:.04em;">Talk
+                        to an Agent</a>
+                </div>
+            </div><!-- /col-3 -->
+
+        </div><!-- /row -->
+    </div><!-- /container-fluid -->
+
+    <!-- ══════════════════ FOOTER ══════════════════ -->
+    <footer>
+        <div class="site-footer">
+            <div class="footer-brand">
+                <h3>Real Estate Hub</h3>
+                <p>
+                    We are a premium real estate agency dedicated to connecting discerning buyers and sellers with
+                    exceptional properties across the nation. With over two decades of expertise, our team brings market
+                    intelligence, integrity, and passion to every transaction—ensuring you find not just a house, but a
+                    home that truly reflects your lifestyle.
+                </p>
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>B-block, Gulsan, Dhaka-5800<br />📞 +88 01712121212 &nbsp;|&nbsp; ✉️ realestatehub@gmail.com</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" title="Twitter / X"><i class="bi bi-twitter-x"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Real Estate Hub &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp; Privacy Policy &nbsp;·&nbsp; Terms of
+            Service
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
